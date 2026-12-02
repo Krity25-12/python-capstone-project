@@ -1,0 +1,436 @@
+# PYTHON CAPSTONE MINI PROJECT REPORT
+
+## HOSTEL ROOM ALLOCATION AND COMPLAINT TRACKER
+
+**Subject:** Programming for Problem Solving Using Python (CSE101)
+
+**Project Title:** Hostel Room Allocation and Complaint Tracker
+
+**Submitted By:** Kriti Raghav , Shaurya Thapa , piyush yadav , anurag
+
+**Roll Number:** 2601840014 , 2601840002 , 2601840003 , 2601840004
+
+**Department:** Bsc (Hons) Data Science
+
+**Academic Year:** 2026–2027
+
+---
+
+# 1. INTRODUCTION
+
+The Hostel Room Allocation and Complaint Tracker is a Python-based mini-project designed to simplify hostel administration through data management and analysis.
+
+Managing hostel rooms, student information and complaints manually can be time-consuming. This project provides a menu-driven application that helps hostel administrators view student records, analyse room occupancy, track complaints and generate graphical reports.
+
+The project uses Python programming concepts, Object-Oriented Programming (OOP), Pandas, NumPy, Matplotlib and Seaborn.
+
+The application works with a sample dataset containing 150 records.
+
+## 1.1 Problem Statement
+
+Hostel administration involves maintaining student details, allocating rooms, monitoring room availability and resolving student complaints.
+
+Manual record management can lead to difficulties in identifying vacant rooms, tracking unresolved complaints and analysing recurring hostel issues.
+
+Therefore, this project aims to develop a Python-based Hostel Room Allocation and Complaint Tracker that provides an organised method of managing hostel records and analysing complaint information.
+
+## 1.2 Objectives
+
+1. To maintain student information.
+2. To analyse hostel room occupancy.
+3. To identify available hostel beds.
+4. To maintain and track student complaints.
+5. To update complaint statuses.
+6. To arrange complaints according to priority.
+7. To calculate average complaint resolution time.
+8. To generate graphical representations.
+9. To produce analytical reports using Python.
+
+---
+
+# 2. DATASET DESCRIPTION
+
+The project uses a synthetic dataset containing 150 records.
+
+The dataset is stored in CSV format and processed using the Pandas library.
+
+## 2.1 Dataset Attributes
+
+| Column | Description |
+|---|---|
+| record_id | Unique record identification |
+| student_id | Student identification |
+| student_name | Name of student |
+| course | Academic course |
+| year_of_study | Current academic year |
+| room_id | Hostel room identification |
+| room_type | Single, Double or Triple |
+| room_capacity | Maximum room capacity |
+| occupied_beds | Occupied beds |
+| available_beds | Available beds |
+| allocation_status | Room allocation status |
+| complaint_category | Type of complaint |
+| complaint_description | Complaint details |
+| priority | Low, Medium or High |
+| date_reported | Complaint reporting date |
+| complaint_status | Current complaint status |
+| assigned_to | Responsible department |
+| date_resolved | Complaint resolution date |
+
+## 2.2 Dataset Processing
+
+The dataset is loaded using Pandas.
+
+The following operations are performed:
+
+- Reading CSV files.
+- Checking required columns.
+- Removing duplicate records.
+- Handling missing values.
+- Converting date columns into datetime format.
+- Filtering and grouping records.
+- Calculating statistical information.
+
+Python code:
+
+```python
+df = pd.read_csv("hostel_dataset.csv")
+
+df = df.drop_duplicates(
+    subset="record_id"
+)
+
+print(df.head())
+print(df.info())
+print(df.isnull().sum())
+```
+
+---
+
+# 3. METHODOLOGY AND SYSTEM DESIGN
+
+The project follows a modular programming approach.
+
+The application is divided into different functions for student management, room allocation, complaint tracking and data analysis.
+
+## 3.1 System Workflow
+
+1. Start the Python application.
+2. Load the hostel CSV dataset.
+3. Display the main menu.
+4. Select the required operation.
+5. Process student or room information.
+6. Manage and update complaints.
+7. Perform statistical analysis.
+8. Generate graphs.
+9. Export reports.
+10. Exit the application.
+
+## 3.2 Flowchart
+
+```text
+             START
+               |
+               v
+        Load CSV Dataset
+               |
+               v
+          Main Menu
+               |
+       +-------+--------+
+       |       |        |
+       v       v        v
+    Student   Room   Complaint
+   Management Analysis Management
+       |       |        |
+       +-------+--------+
+               |
+               v
+        Data Analysis
+               |
+               v
+        Generate Graphs
+               |
+               v
+        Export Reports
+               |
+               v
+              EXIT
+```
+
+## 3.3 System Modules
+
+**Module 1: Student Management**
+
+Displays student details and searches students using their unique student IDs.
+
+**Module 2: Room Allocation**
+
+Displays room capacity, occupied beds and available beds.
+
+**Module 3: Complaint Management**
+
+Displays complaints, searches complaints and updates complaint statuses.
+
+**Module 4: Priority Management**
+
+Sorts complaints according to their priority using a lambda function.
+
+**Module 5: Data Analysis**
+
+Uses Pandas and NumPy to calculate statistics and analyse hostel records.
+
+**Module 6: Graphical Visualisation**
+
+Generates graphs using Matplotlib and Seaborn.
+
+**Module 7: Report Generation**
+
+Exports hostel records and analytical insights.
+
+---
+
+# 4. IMPLEMENTATION OF PYTHON CONCEPTS
+
+The project incorporates concepts from all four units of the CSE101 syllabus.
+
+## 4.1 UNIT 1 – PYTHON FUNDAMENTALS AND PROBLEM-SOLVING
+
+The following programming concepts are implemented:
+
+| Concept | Implementation |
+|---|---|
+| Variables | Student and room information |
+| While loop | Main menu |
+| If-elif-else | Menu selection |
+| Break | Exit application |
+| Continue | Input validation |
+| Type casting | Numeric input validation |
+| F-strings | Formatted output |
+| Functions | Modular program structure |
+
+## 4.2 UNIT 2 – FUNCTIONS AND DATA STRUCTURES
+
+The project uses:
+
+**Lists:** Store student names and records.
+
+**Tuples:** Store room information.
+
+**Sets:** Identify unique complaint categories.
+
+**Dictionaries:** Maintain complaint frequency counts.
+
+**List Comprehension:** Extract student names.
+
+**Recursion:** Calculate the total number of resolved complaints using a recursive summation function.
+
+**Frequency Counting:** Identify the most common complaint categories.
+
+**Sorting:** Arrange complaints according to their priority.
+
+## 4.3 UNIT 3 – OBJECT-ORIENTED PROGRAMMING
+
+The project implements four classes:
+
+| Class | Purpose |
+|---|---|
+| Person | Parent class |
+| Student | Student information |
+| Room | Room capacity and availability |
+| Complaint | Complaint status management |
+
+### Inheritance
+
+The Student class inherits properties from the Person class.
+
+### Polymorphism
+
+The Student class overrides the `display_info()` method of the Person class.
+
+### Encapsulation
+
+The Room class uses private attributes for room capacity and occupied beds.
+
+### Custom Exception
+
+`InvalidComplaintStatusError` handles invalid complaint status entries.
+
+### Lambda Function
+
+A lambda function sorts complaints according to priority.
+
+### File Handling
+
+CSV and JSON formats are used for data storage.
+
+## 4.4 UNIT 4 – DATA PROCESSING AND PRACTICAL APPLICATIONS
+
+The project uses the following libraries:
+
+| Library | Application |
+|---|---|
+| Pandas | Data processing |
+| NumPy | Statistical calculations |
+| Matplotlib | Graph generation |
+| Seaborn | Data visualisation |
+| JSON | Data storage |
+
+The dataset is cleaned, filtered and grouped to generate useful hostel management insights.
+
+---
+
+# 5. DATA VISUALISATION AND GRAPHS
+
+Five graphical representations are included in the project.
+
+## 5.1 Graph 1 – Complaint Types Analysis
+
+**Chart Type:** Bar Chart
+
+**Purpose:** To identify the frequency of different complaint categories.
+
+The graph represents complaints related to:
+
+- Plumbing
+- Electrical
+- Cleaning
+- Wi-Fi
+- Furniture
+- Food
+- Security
+- Room Maintenance
+
+**Interpretation:** This graph helps hostel administration identify the categories with the highest number of complaints and understand which services may require attention.
+
+[Insert Graph: 01_complaint_types.png]
+
+## 5.2 Graph 2 – Average Complaint Resolution Time
+
+**Chart Type:** Bar Chart
+
+**Purpose:** To calculate and compare average complaint resolution time across different categories.
+
+The resolution time is calculated by subtracting the reporting date from the resolution date.
+
+**Interpretation:** The graph helps identify complaint categories that take comparatively longer to resolve.
+
+[Insert Graph: 02_resolution_time.png]
+
+## 5.3 Graph 3 – Complaints by Hostel Block
+
+**Chart Type:** Bar Chart
+
+**Purpose:** To compare complaint frequency across hostel blocks.
+
+The hostel block is extracted from the room ID.
+
+**Interpretation:** This graph helps hostel administrators identify blocks with higher complaint frequencies and plan maintenance activities.
+
+[Insert Graph: 03_complaints_by_block.png]
+
+## 5.4 Graph 4 – Room Occupancy Distribution
+
+**Chart Type:** Pie Chart
+
+**Purpose:** To display occupied beds and available beds.
+
+The graph uses room-level occupancy information.
+
+**Interpretation:** It provides an overview of hostel room utilisation and helps administrators understand available accommodation capacity.
+
+[Insert Graph: 04_room_occupancy.png]
+
+## 5.5 Graph 5 – Complaint Priority Distribution
+
+**Chart Type:** Pie Chart
+
+**Purpose:** To analyse complaints according to their priority.
+
+The categories include:
+
+- High Priority
+- Medium Priority
+- Low Priority
+
+**Interpretation:** This graph helps hostel administrators understand the distribution of complaint urgency and prioritise appropriate action.
+
+[Insert Graph: 05_complaint_priority.png]
+
+---
+
+# 6. RESULTS AND DISCUSSION
+
+The Hostel Room Allocation and Complaint Tracker provides a structured way to analyse hostel management records.
+
+The application provides the following outputs:
+
+1. Student information and search results.
+2. Room occupancy and availability information.
+3. Complaint records and status information.
+4. Priority-wise complaint sorting.
+5. Complaint category statistics.
+6. Average resolution time.
+7. NumPy-based statistical analysis.
+8. Five graphical representations.
+9. CSV and JSON data exports.
+10. A written insights summary.
+
+The project demonstrates how Python can be used to convert raw hostel records into organised information for administrative decision-making.
+
+**Note:** Actual numerical findings and graph screenshots should be inserted after executing the program using the supplied dataset.
+
+---
+
+# 7. ADVANTAGES AND LIMITATIONS
+
+## 7.1 Advantages
+
+- Easy-to-use menu-driven interface.
+- Organised student and complaint records.
+- Faster searching and filtering.
+- Room occupancy analysis.
+- Priority-based complaint sorting.
+- Automated graph generation.
+- CSV and JSON data storage.
+- Application of multiple Python programming concepts.
+
+## 7.2 Limitations
+
+- The project uses a sample dataset.
+- It does not use a live hostel database.
+- It does not include a graphical login interface.
+- Room allocation is analysed using existing records rather than a complete live booking workflow.
+- The project is currently designed as a local Python application.
+
+## 7.3 Future Scope
+
+The project can be enhanced by adding:
+
+1. Administrator login and authentication.
+2. Automatic room allocation with capacity validation.
+3. New student registration.
+4. New complaint registration.
+5. A graphical user interface using Tkinter.
+6. Database integration using MySQL.
+7. Email notifications for complaint updates.
+8. A real-time hostel management dashboard.
+
+---
+
+# 8. CONCLUSION
+
+The Hostel Room Allocation and Complaint Tracker successfully demonstrates the practical application of Python programming concepts in hostel administration.
+
+The project combines fundamental Python programming, data structures, functions, Object-Oriented Programming, exception handling and data analysis.
+
+By using Pandas, NumPy, Matplotlib and Seaborn, the application provides useful information about room occupancy, complaint categories, complaint priorities and resolution time.
+
+The project has helped demonstrate how programming can simplify record management and support data-driven administrative decisions.
+
+Overall, this capstone mini-project provides practical experience in Python programming, data processing, visualisation and problem-solving.
+
+
+---
+
+**END OF PROJECT REPORT**
